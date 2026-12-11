@@ -62,7 +62,7 @@ jobs:
         run: ./gradlew buildPlugin verifyPlugin
 
       - name: Commit, tag and push release
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0
         with:
           commit_message: Release ${{ steps.version.outputs.release }}
           tag_name: v${{ steps.version.outputs.release }}
@@ -88,7 +88,7 @@ jobs:
         run: sed -i "s/^version = \".*\"$/version = \"$NEXT\"/" build.gradle.kts
 
       - name: Commit and push next snapshot version
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0
         with:
           commit_message: Bump to ${{ steps.next.outputs.patch }}-SNAPSHOT
           branch: main
